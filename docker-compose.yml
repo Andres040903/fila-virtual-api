@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: filavirtual_api_db
+    environment:
+      POSTGRES_USER: filavirtual_api
+      POSTGRES_PASSWORD: filavirtual_api123
+      POSTGRES_DB: filavirtual_api_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - filavirtual_api_pgdata:/var/lib/postgresql/data
+
+volumes:
+  filavirtual_api_pgdata:
